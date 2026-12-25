@@ -56,5 +56,7 @@ A structured, hands-on repository covering foundational to advanced biostatistic
 ### Python
 ```bash
 pip install numpy scipy pandas matplotlib
-
+```
+### R
+```bash
 install.packages(c("e1071", "moments"))
