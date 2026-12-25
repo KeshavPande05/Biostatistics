@@ -1,11 +1,19 @@
-# Biostatistics in R — Descriptive Statistics
+# Biostatistics in Python & R
 
-A hands-on Google Colab / Jupyter notebook implementing **Module 1: Descriptive Statistics** in R. Every concept is built **from scratch** (manual formulas and loops) alongside R's built-in functions and statistical packages, with biological examples such as blood group frequency and gene expression variance.
+A structured, hands-on repository covering foundational to advanced biostatistics concepts, implemented side-by-side in **Python** and **R**. Every topic is built **from scratch** (manual formulas and loops) alongside standard statistical libraries, with practical biological examples such as gene expression variance and blood group frequencies.
+
+---
+
+## Repository Structure
+
+* `Biostatistics_Descriptive_Statistics_in_Python.ipynb` — Module 1 implemented in Python
+* `Biostatistics_Descriptive_Statistics_in_R.ipynb` — Module 1 implemented in R
 
 ---
 
 ## Roadmap
-1. **Descriptive Statistics** *(Implemented in this notebook)*
+
+1. **Descriptive Statistics** *(Completed in Python & R)*
 2. Inferential Statistics
 3. Probability Fundamentals
 4. Probability Distributions
@@ -16,35 +24,37 @@ A hands-on Google Colab / Jupyter notebook implementing **Module 1: Descriptive 
 
 ---
 
-## Topics Covered in This Notebook
+## Module 1: Descriptive Statistics — What's Inside
 
 ### 1. Measures of Central Tendency
-* **Mean:** Arithmetic, weighted, geometric, harmonic, and trimmed means, plus handling missing values (`na.rm = TRUE`).
-* **Median:** Manual sorting/indexing implementation and built-in `median()`.
-* **Mode:** Frequency-table approach, custom reusable `get_mode()` function, multimodal data, and categorical data (blood groups).
+* **Mean:** Arithmetic, weighted, geometric, harmonic, and trimmed means, plus handling missing values (`np.nanmean()` in Python; `na.rm = TRUE` in R).
+* **Median:** Manual sorting/indexing implementation alongside `np.median()`, `pd.Series.median()`, and `median()`.
+* **Mode:** Single and multimodal implementations using `statistics`, `scipy.stats`, `pandas`, and `numpy` in Python; `table()`, a custom reusable `get_mode()` function, and categorical blood group analysis in R.
 
 ### 2. Measures of Dispersion
-* **Min, Max & Range:** Manual loop implementation, `min()`, `max()`, `range()`, `diff(range())`, `which.min()`, `which.max()`, and `quantile(x, 0)`.
-* **Variance:** Population vs. sample variance (manual and vectorized), handling `NA` values, and row-wise variance across a gene expression matrix using `apply()`.
-* **Standard Deviation:** Population vs. sample SD (manual, vectorized, `sd()`, and `sqrt(var())`).
+* **Min, Max & Range:** Manual loops and built-in functions (`min`/`max`, `np.argmin()`, `np.ptp()` in Python; `range()`, `diff(range())`, `which.min()`, `which.max()`, `quantile(x, 0)` in R).
+* **Variance:** Population vs. sample variance (manual, vectorized, and `NA`-safe), plus row-wise variance across a **gene expression matrix** (`Gene_A`, `Gene_B`, `Gene_C`) using `pandas.DataFrame.var(axis=1)` and `apply(genes, 1, var)`.
+* **Standard Deviation:** Population vs. sample SD implemented manually and via `numpy`/`pandas`/`statistics` in Python and `sd()`/`sqrt(var())` in R.
 
 ### 3. Position & Outlier Detection
-* **Percentiles:** Custom linear interpolation function, `quantile()`, percentile ranks, and Z-score conversions (`qnorm()`, `pnorm()`).
-* **Quartiles:** Custom quartile function, `Q1`/`Q2`/`Q3`, Interquartile Range (`IQR()`), quartile deviation, and `summary()`.
-* **Outlier Detection & Visualization:** $1.5 \times \text{IQR}$ fence method with `boxplot()`.
+* **Percentiles:** Custom linear interpolation function, `np.percentile()`/`quantile()`, percentile ranks (`percentileofscore()`), and Z-score conversions (`norm.ppf`/`norm.cdf` and `qnorm()`/`pnorm()`).
+* **Quartiles:** Custom quartile function, `Q1`/`Q2`/`Q3`, Interquartile Range (`IQR`), quartile deviation, and five-number summaries (`describe()` / `summary()`).
+* **Outlier Detection & Visualization:** $1.5 \times \text{IQR}$ fence method visualized with box plots (`matplotlib` / `boxplot()`).
 
 ### 4. Distribution Shape
-* **Skewness:** Manual calculation via 2nd and 3rd central moments, `e1071::skewness()` (Types 1 & 2), `moments::skewness()`, side-by-side histograms (negative, symmetric, positive skew), and log-transformation (`log1p()`) for right-skewed data.
-* **Kurtosis:** Manual Pearson and excess kurtosis, `moments::kurtosis()`, `e1071::kurtosis()` (Types 1 & 2), and probability density plots comparing Mesokurtic, Leptokurtic, and Platykurtic curves.
+* **Skewness:** Manual central moments, standardized moments, `scipy.stats.skew()`, `pandas.Series.skew()`, `e1071::skewness()` (Types 1 & 2), and `moments::skewness()`. Includes side-by-side histograms (negative, symmetric, positive skew) and `log1p()` transformation for right-skewed data.
+* **Kurtosis:** Manual Pearson and excess kurtosis alongside `scipy.stats.kurtosis()`, `pandas.Series.kurt()`, `moments::kurtosis()`, and `e1071::kurtosis()`. Includes probability density plots comparing **Mesokurtic**, **Leptokurtic**, and **Platykurtic** distributions.
 
 ### 5. Frequency Distributions
-* Absolute, relative, percentage, cumulative, and cumulative relative frequency tables compiled into a `data.frame`.
-* Class-interval grouping using `cut()` and visualization with `hist()`.
+* Absolute, relative, percentage, cumulative, and cumulative relative frequency tables built with dictionaries, `numpy`, and `pandas.DataFrame` in Python, and `table()`, `prop.table()`, `cumsum()`, `data.frame()`, and `cut()` (class-interval binning) in R.
+* Visualized using histograms (`plt.hist()` / `hist()`).
 
 ---
 
 ## Requirements & Setup
-* **Environment:** R kernel (Google Colab or Jupyter Notebook)
-* **Packages:** Base R (`stats`, `graphics`), plus:
-  ```r
-  install.packages(c("e1071", "moments"))
+
+### Python
+```bash
+pip install numpy scipy pandas matplotlib
+
+install.packages(c("e1071", "moments"))
